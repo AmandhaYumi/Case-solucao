@@ -14,15 +14,25 @@ import json
 import re
 import unicodedata
 from collections import defaultdict
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 
 CNJ_DIGITS = re.compile(r"^\d{20}$")
 CNJ_FORMATTED = re.compile(r"^\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}$")
 CENT = Decimal("0.01")
+
+
+def get_timezone(name: str):
+    """Retorna o fuso configurado sem exigir pacote externo de timezones."""
+    try:
+        return ZoneInfo(name)
+    except ZoneInfoNotFoundError:
+        if name == "America/Sao_Paulo":
+            return timezone(timedelta(hours=-3), name="America/Sao_Paulo")
+        raise
 
 
 def canonical_process(value: object) -> str:
@@ -76,8 +86,8 @@ def parse_datetime(value: object, local_zone: str = "America/Sao_Paulo") -> date
         raw = raw[:-1] + "+00:00"
     parsed = datetime.fromisoformat(raw)
     if parsed.tzinfo is None:
-        parsed = parsed.replace(tzinfo=ZoneInfo(local_zone))
-    return parsed.astimezone(ZoneInfo(local_zone))
+        parsed = parsed.replace(tzinfo=get_timezone(local_zone))
+    return parsed.astimezone(get_timezone(local_zone))
 
 
 def presentation_date(value: object, local_zone: str = "America/Sao_Paulo") -> date:

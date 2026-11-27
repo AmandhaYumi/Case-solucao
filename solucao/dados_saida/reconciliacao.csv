@@ -1,0 +1,7 @@
+processo,status,ente_tribunal,ente_hub,valor_tribunal,valor_hub,prazo_calculado,prazo_hub
+0012345-10.2019.8.26.0053,prazo_divergente,Município de São Paulo,MUNICIPIO DE SAO PAULO,45000.00,45000.00,2026-12-31,2027-12-31
+0023456-21.2020.8.26.0053,valor_face_divergente,Município de São Paulo,Município de São Paulo,30000.00,31000.00,2027-12-31,2027-12-31
+0034567-32.2018.8.26.0405,ok,Estado de São Paulo,Estado de São Paulo,12500.00,12500.00,2025-12-31,2025-12-31
+0045678-43.2021.5.02.0011,ente_divergente,União,Município de Santos,9800.00,9800.00,2026-12-31,2026-12-31
+0056789-54.2017.4.03.6100,ausente_no_tribunal;prazo_divergente,,Estado de São Paulo,,22000.00,2026-12-31,2027-12-31
+0067890-65.2016.8.26.0053,ausente_no_hub,Município de São Paulo,,7000.00,,2025-12-31,

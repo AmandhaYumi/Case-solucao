@@ -1,0 +1,120 @@
+{
+  "premissas": [
+    "datas com horário convertidas para America/Sao_Paulo",
+    "evento_id conflitante: mantida a versão com atualizado_em mais recente",
+    "estorno permanece positivo no arquivo e reduz o líquido no resumo"
+  ],
+  "rejeitados": [
+    {
+      "arquivo": "pagamentos.json",
+      "registro": 5,
+      "evento_id": "ev-004",
+      "motivo": "valor ausente"
+    },
+    {
+      "arquivo": "pagamentos.json",
+      "registro": 11,
+      "evento_id": "ev-009",
+      "motivo": "valor deve ser maior que zero"
+    },
+    {
+      "arquivo": "pagamentos.json",
+      "registro": 12,
+      "evento_id": "ev-010",
+      "motivo": "processo inválido: ''"
+    }
+  ],
+  "duplicados": [
+    {
+      "evento_id": "ev-002",
+      "registro_descartado": 4,
+      "registro_original": 2,
+      "motivo": "evento idêntico repetido"
+    }
+  ],
+  "conflitos_resolvidos": [
+    {
+      "evento_id": "ev-001",
+      "mantido": 9,
+      "descartado": 1,
+      "motivo": "mantida a versão com atualizado_em mais recente"
+    }
+  ],
+  "reconciliacao": [
+    {
+      "processo": "0012345-10.2019.8.26.0053",
+      "status": "prazo_divergente",
+      "ente_tribunal": "Município de São Paulo",
+      "ente_hub": "MUNICIPIO DE SAO PAULO",
+      "valor_tribunal": "45000.00",
+      "valor_hub": "45000.00",
+      "prazo_calculado": "2026-12-31",
+      "prazo_hub": "2027-12-31"
+    },
+    {
+      "processo": "0023456-21.2020.8.26.0053",
+      "status": "valor_face_divergente",
+      "ente_tribunal": "Município de São Paulo",
+      "ente_hub": "Município de São Paulo",
+      "valor_tribunal": "30000.00",
+      "valor_hub": "31000.00",
+      "prazo_calculado": "2027-12-31",
+      "prazo_hub": "2027-12-31"
+    },
+    {
+      "processo": "0034567-32.2018.8.26.0405",
+      "status": "ok",
+      "ente_tribunal": "Estado de São Paulo",
+      "ente_hub": "Estado de São Paulo",
+      "valor_tribunal": "12500.00",
+      "valor_hub": "12500.00",
+      "prazo_calculado": "2025-12-31",
+      "prazo_hub": "2025-12-31"
+    },
+    {
+      "processo": "0045678-43.2021.5.02.0011",
+      "status": "ente_divergente",
+      "ente_tribunal": "União",
+      "ente_hub": "Município de Santos",
+      "valor_tribunal": "9800.00",
+      "valor_hub": "9800.00",
+      "prazo_calculado": "2026-12-31",
+      "prazo_hub": "2026-12-31"
+    },
+    {
+      "processo": "0056789-54.2017.4.03.6100",
+      "status": "ausente_no_tribunal;prazo_divergente",
+      "ente_tribunal": "",
+      "ente_hub": "Estado de São Paulo",
+      "valor_tribunal": "",
+      "valor_hub": "22000.00",
+      "prazo_calculado": "2026-12-31",
+      "prazo_hub": "2027-12-31"
+    },
+    {
+      "processo": "0067890-65.2016.8.26.0053",
+      "status": "ausente_no_hub",
+      "ente_tribunal": "Município de São Paulo",
+      "ente_hub": "",
+      "valor_tribunal": "7000.00",
+      "valor_hub": "",
+      "prazo_calculado": "2025-12-31",
+      "prazo_hub": ""
+    }
+  ],
+  "pagamentos_liquidos": {
+    "0012345-10.2019.8.26.0053": "18000.50",
+    "0023456-21.2020.8.26.0053": "9200.00",
+    "0034567-32.2018.8.26.0405": "0.00",
+    "0045678-43.2021.5.02.0011": "3000.00",
+    "0067890-65.2016.8.26.0053": "4000.00"
+  },
+  "resumo": {
+    "precatorios_saida": 6,
+    "pagamentos_validos": 8,
+    "rejeitados": 3,
+    "duplicados": 1,
+    "conflitos_resolvidos": 1,
+    "divergencias_reconciliacao": 5
+  }
+}
